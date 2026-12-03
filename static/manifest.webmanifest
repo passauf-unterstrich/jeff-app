@@ -1,0 +1,14 @@
+{
+	"name": "Jeff",
+	"short_name": "Jeff",
+	"description": "Kochen, Einkauf und Vorrat – mit deinem Chat als Koch-Coach.",
+	"start_url": "./",
+	"scope": "./",
+	"display": "standalone",
+	"background_color": "#f5f5f7",
+	"theme_color": "#f5f5f7",
+	"icons": [
+		{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+		{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+	]
+}

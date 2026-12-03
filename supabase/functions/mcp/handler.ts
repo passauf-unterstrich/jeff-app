@@ -14,7 +14,8 @@ const MAX_BODY = 512 * 1024;
 const cors = {
 	'Access-Control-Allow-Origin': '*',
 	'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
-	'Access-Control-Allow-Headers': 'authorization, content-type, mcp-protocol-version, mcp-session-id, last-event-id',
+	'Access-Control-Allow-Headers':
+		'authorization, content-type, mcp-protocol-version, mcp-session-id, last-event-id',
 	'Access-Control-Expose-Headers': 'www-authenticate, mcp-session-id'
 };
 

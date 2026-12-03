@@ -102,7 +102,8 @@ export function registerTools(server: McpServer, db: SupabaseClient) {
 				for (const c of changes) {
 					const current = (c.id && byId.get(c.id)) || (c.name && byName.get(key(c.name))) || null;
 					const tracking = c.tracking ?? current?.tracking;
-					if (!tracking) throw new Error(`"${c.name ?? c.id}": tracking (exact/basic) fehlt für neuen Artikel`);
+					if (!tracking)
+						throw new Error(`"${c.name ?? c.id}": tracking (exact/basic) fehlt für neuen Artikel`);
 					const row: Record<string, unknown> = { tracking };
 					if (c.name) row.name = c.name;
 					if (c.unit !== undefined) row.unit = c.unit;
@@ -163,7 +164,8 @@ export function registerTools(server: McpServer, db: SupabaseClient) {
 						category: item.category,
 						note: item.note,
 						storage_tip: item.storage_tip,
-						pantry_item_id: item.pantry_item_id && pantryIds.has(item.pantry_item_id) ? item.pantry_item_id : null,
+						pantry_item_id:
+							item.pantry_item_id && pantryIds.has(item.pantry_item_id) ? item.pantry_item_id : null,
 						stock_tracking: item.stock?.tracking ?? null,
 						stock_quantity: item.stock?.tracking === 'exact' ? (item.stock.quantity ?? 1) : null,
 						stock_unit: item.stock?.unit ?? '',

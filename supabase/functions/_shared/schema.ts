@@ -47,24 +47,35 @@ export const Step = z.object({
 		.trim()
 		.min(1)
 		.max(1500)
-		.describe('Exact action, amounts, heat, sensory cue for the right moment, most likely mistake and its fix'),
+		.describe(
+			'Exact action, amounts, heat, sensory cue for the right moment, most likely mistake and its fix'
+		),
 	goal: text(300).optional().describe('Checkable result of the step'),
 	heat: text(60).optional().describe('e.g. "Stufe 7 von 9" or "Ofen 200 °C Umluft"'),
 	timer_min: z.number().min(0.25).max(600).optional(),
 	background: z
 		.boolean()
 		.optional()
-		.describe('true if this step starts something that runs on its own (water boiling, rice) while the next steps continue'),
-	science: text(900).optional().describe('Short, correct explanation of the chemistry/physics behind the step')
+		.describe(
+			'true if this step starts something that runs on its own (water boiling, rice) while the next steps continue'
+		),
+	science: text(900)
+		.optional()
+		.describe('Short, correct explanation of the chemistry/physics behind the step')
 });
 
 export const RecipeContent = z.object({
 	summary: text(400).default(''),
 	learning_focus: text(200).default(''),
-	flavor_logic: text(600).default('').describe('Why the dish tastes good: balance of salt, acid, fat, heat, texture'),
+	flavor_logic: text(600)
+		.default('')
+		.describe('Why the dish tastes good: balance of salt, acid, fat, heat, texture'),
 	ingredients: z.array(Ingredient).max(40),
 	equipment: z.array(text(60)).max(15).default([]),
-	prep: z.array(z.string().trim().min(1).max(300)).max(30).describe('Mise en place, in the order it should be done'),
+	prep: z
+		.array(z.string().trim().min(1).max(300))
+		.max(30)
+		.describe('Mise en place, in the order it should be done'),
 	steps: z.array(Step).min(1).max(30),
 	serving: text(400).optional().describe('How to plate it so it feels like a restaurant'),
 	leftovers: text(400).optional().describe('What is deliberately kept back and how to store and use it')
@@ -82,7 +93,9 @@ export const ShoppingInput = z.object({
 	amount: text(40).default(''),
 	category: Category,
 	note: text(200).default(''),
-	storage_tip: text(300).default('').describe('How to store it after shopping so it lasts; shown after checkout'),
+	storage_tip: text(300)
+		.default('')
+		.describe('How to store it after shopping so it lasts; shown after checkout'),
 	pantry_item_id: z.uuid().optional().describe('Existing pantry row this restocks'),
 	stock: z
 		.object({

@@ -61,7 +61,11 @@ async function rpc(deps: Deps, method: string, params: unknown = {}, token = 'go
 		}),
 		deps
 	);
-	return { status: res.status, headers: res.headers, body: res.status === 200 ? await res.json() : await res.text() };
+	return {
+		status: res.status,
+		headers: res.headers,
+		body: res.status === 200 ? await res.json() : await res.text()
+	};
 }
 
 const assert = (ok: unknown, msg: string) => {
@@ -70,7 +74,10 @@ const assert = (ok: unknown, msg: string) => {
 
 Deno.test('publishes protected resource metadata pointing at Supabase Auth', async () => {
 	const { deps } = setup();
-	const res = await handle(new Request('https://x/functions/v1/mcp/.well-known/oauth-protected-resource'), deps);
+	const res = await handle(
+		new Request('https://x/functions/v1/mcp/.well-known/oauth-protected-resource'),
+		deps
+	);
 	const body = await res.json();
 	assert(body.authorization_servers[0] === 'https://ref.supabase.co/auth/v1', 'auth server');
 	assert(body.resource === deps.publicUrl, 'resource');
@@ -100,7 +107,15 @@ Deno.test('lists all tools with input schemas', async () => {
 	const names = res.body.result.tools.map((t: { name: string }) => t.name).sort();
 	assert(
 		JSON.stringify(names) ===
-			JSON.stringify(['create_recipe', 'get_kitchen', 'get_recipe', 'log_meal', 'update_pantry', 'update_profile', 'update_shopping_list']),
+			JSON.stringify([
+				'create_recipe',
+				'get_kitchen',
+				'get_recipe',
+				'log_meal',
+				'update_pantry',
+				'update_profile',
+				'update_shopping_list'
+			]),
 		`tools: ${names}`
 	);
 	const recipe = res.body.result.tools.find((t: { name: string }) => t.name === 'create_recipe');
@@ -120,7 +135,12 @@ Deno.test('create_recipe validates input and drops unknown pantry links', async 
 			content: {
 				ingredients: [
 					{ name: 'Eier', amount: '2', pantry_item_id: PANTRY_ID, use_quantity: 2 },
-					{ name: 'Feta', amount: '50 g', pantry_item_id: '22222222-2222-4222-8222-222222222222', use_quantity: 50 }
+					{
+						name: 'Feta',
+						amount: '50 g',
+						pantry_item_id: '22222222-2222-4222-8222-222222222222',
+						use_quantity: 50
+					}
 				],
 				prep: ['Zwiebel würfeln'],
 				steps: [{ title: 'Anbraten', instruction: 'Zwiebel glasig braten', timer_min: 4, background: false }]
