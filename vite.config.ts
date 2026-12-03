@@ -2,6 +2,12 @@ import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig, loadEnv } from 'vite';
 
+// Unit tests never talk to Supabase; give the required env vars harmless values.
+if (process.env.VITEST) {
+	process.env.PUBLIC_SUPABASE_URL ??= 'http://localhost:54321';
+	process.env.PUBLIC_SUPABASE_KEY ??= 'test-key-not-used-anywhere';
+}
+
 export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, process.cwd(), 'PUBLIC_');
 	const supabase = env.PUBLIC_SUPABASE_URL ? new URL(env.PUBLIC_SUPABASE_URL) : null;
