@@ -31,7 +31,8 @@
 
 	async function load() {
 		const { data, error: e } = await supabase.auth.oauth.getAuthorizationDetails(id);
-		if (e || !data) error = 'Die Anfrage ist abgelaufen oder ungültig. Starte die Verbindung im Chat neu.';
+		if (e || !data)
+			error = `Die Anfrage ist abgelaufen oder ungültig. Starte die Verbindung im Chat neu. (${e?.message ?? 'keine Daten'})`;
 		else if ('authorization_id' in data) details = data;
 		else location.assign(data.redirect_url);
 	}
@@ -44,7 +45,7 @@
 			: await supabase.auth.oauth.denyAuthorization(id, opts);
 		if (e || !data?.redirect_url) {
 			busy = false;
-			error = 'Das hat nicht geklappt. Bitte versuche es erneut.';
+			error = `Das hat nicht geklappt. Bitte versuche es erneut. (${e?.message ?? 'keine Weiterleitung'})`;
 			return;
 		}
 		location.assign(data.redirect_url);
