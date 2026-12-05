@@ -124,7 +124,7 @@
 								<span>{item.name}</span>
 								{#if item.note}<span class="tiny muted">{item.note}</span>{/if}
 							</span>
-							{#if item.amount}<span class="muted small">{item.amount}</span>{/if}
+							{#if item.amount}<span class="amount muted small">{item.amount}</span>{/if}
 						</button>
 						<button class="icon-btn" onclick={() => edit(item)} aria-label="{item.name} bearbeiten">
 							<Icon name="more" />
@@ -278,6 +278,15 @@
 		flex: 1;
 		min-width: 0;
 		display: grid;
+		overflow-wrap: anywhere;
+	}
+	/* Long amounts ("1 kleiner Laib / geschnitten") wrap instead of covering the name. */
+	.amount {
+		flex: 0 1 auto;
+		max-width: 40%;
+		text-align: right;
+		line-height: 1.25;
+		overflow-wrap: break-word;
 	}
 	.done {
 		color: var(--faint);
